@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Падающий снег на фоне</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0a1f2e 0%, #1b3b4f 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .flake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: 0 0 6px #fff, 0 0 12px #c0e0ff;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-10px) translateX(0) rotate(0deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(105vh) translateX(40px) rotate(360deg);
+      opacity: 0.2;
+    }
+  }
+
+  .cardot {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    padding: 20px;
+  }
+
+  .cardot h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
+                 0 0 25px rgba(180, 220, 255, 0.5);
+    margin-bottom: 12px;
+  }
+
+  .cardot p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  }
+
+  .rotate-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 31, 46, 0.97);
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    text-align: center;
+    padding: 30px;
+    backdrop-filter: blur(6px);
+  }
+
+  .rotate-warning .icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: rotatePhone 1.8s ease-in-out infinite;
+  }
+
+  @keyframes rotatePhone {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+  }
+
+  .rotate-warning h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+
+  .rotate-warning p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 340px;
+    line-height: 1.5;
+  }
+
+  @media (orientation: portrait) {
+    .rotate-warning {
+      display: flex;
+    }
+    .snow,
+    .cardot {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="rotate-warning">
+    <div class="icon">📱</div>
+    <h2>поверни пожайлуста телефон</h2>
+    <p>с другой ориентацией поздравление получилось сильно пустым, уж извини.</p>
+  </div>
+
+  <div class="snow" id="snow"></div>
+  <div class="cardot">
+    <h1>С новым годом!</h1>
+    <p>желаю самого наилучшего в 2027 году,</p>
+    <p>чтобы все мечты сбывались,</p>
+    <p>чтобы плохого было меньше,</p>
+    <p>чтобы радость заполняла дом</p>
+    <p>чтобы все плохое осталось позади,</p>
+    <p>и чтобы в новом 2027 году</p>
+    <p>было больше пятерок по геометрии,</p>
+    <p>лосин с космосом</p>
+    <p>💵и денег побольше💵</p>
+  </div>
+
+  <script>
+    (function () {
+      const snowContainer = document.getElementById('snow');
+      const COUNT = 80;
+
+      for (let i = 0; i < COUNT; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('flake');
+
+        const size = Math.random() * 4 + 2;
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+
+        flake.style.left = Math.random() * 100 + 'vw';
+
+        const duration = Math.random() * 10 + 6;
+        flake.style.animationDuration = duration + 's';
+
+        flake.style.animationDelay = -Math.random() * duration + 's';
+
+        flake.style.opacity = Math.random() * 0.5 + 0.4;
+
+        snowContainer.appendChild(flake);
+      }
+    })();
+  </script>
+</body>
+</html>
